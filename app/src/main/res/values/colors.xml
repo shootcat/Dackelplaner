@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_bg">#FFB87447</color>
+    <color name="bg">#FFF7F1E5</color>
+    <color name="bg_soft">#FFEFE5D4</color>
+    <color name="card">#FFFFFDF9</color>
+    <color name="card_done">#FFF2EADC</color>
+    <color name="text">#FF3A281C</color>
+    <color name="subtext">#FF826C59</color>
+    <color name="outline">#FFE4D7C3</color>
+    <color name="chip">#FFF0E5D3</color>
+    <color name="header_start">#FFC98A54</color>
+    <color name="header_mid">#FFB06D3E</color>
+    <color name="header_end">#FF8C512F</color>
+    <color name="accent">#FFB66E41</color>
+    <color name="accent_soft">#FFEFE0CC</color>
+    <color name="sage">#FF6B8E6E</color>
+    <color name="terracotta">#FFC46A4A</color>
+    <color name="honey">#FFD4983D</color>
+    <color name="berry">#FFB4656C</color>
+    <color name="nav_bg">#FFFFFAF2</color>
+    <color name="warn_bg">#FFFBF0D9</color>
+    <color name="warn_text">#FF7C4D15</color>
+    <color name="danger">#FFC25447</color>
+</resources>

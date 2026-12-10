@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Sanfter cremefarbener Hintergrundkreis -->
+    <path
+        android:fillColor="#26FFF7EA"
+        android:pathData="M24,54a30,30 0 1,0 60,0a30,30 0 1,0 -60,0" />
+    <!-- Dackel-Schwanz -->
+    <path
+        android:fillColor="#FFFFF8EE"
+        android:pathData="M24,54 C19,49 18,43 21,41 C23,40 25,44 28,49 Z" />
+    <!-- Dackel-Koerper, Hals, Kopf & Schnauze -->
+    <path
+        android:fillColor="#FFFFF8EE"
+        android:pathData="M25,53 C25,47 30,45 36,45 L62,45 C65,45 67,41 69,36 C71,32 76,30 81,32 C85,33 89,37 92,39 C93,40 93,43 90,45 C86,47 81,47 78,48 C76,54 73,59 68,60 L67,72 C67,74 65,75 63,75 C61,75 60,74 60,72 L60,61 L37,61 L35,72 C35,74 33,75 31,75 C29,75 28,74 28,72 L29,59 C26,58 25,56 25,53 Z" />
+    <!-- Schlappohr (warmes Kastanienbraun) -->
+    <path
+        android:fillColor="#FF7A4424"
+        android:pathData="M71,36 C68,36 65,42 66,49 C67,53 71,54 74,51 C76,48 76,40 74,37 C73,36 72,36 71,36 Z" />
+    <!-- Auge -->
+    <path
+        android:fillColor="#FF3A281C"
+        android:pathData="M78.2,37a1.8,1.8 0 1,0 3.6,0a1.8,1.8 0 1,0 -3.6,0" />
+    <!-- Nasenspitze -->
+    <path
+        android:fillColor="#FF3A281C"
+        android:pathData="M88.8,40a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0" />
+    <!-- Salbeigruenes Halsband -->
+    <path
+        android:fillColor="#FF6B8E6E"
+        android:pathData="M65,45 L75,49 L73,53 L63,49 Z" />
+    <!-- Kleines Herz ueber dem Ruecken -->
+    <path
+        android:fillColor="#FFFFE2B8"
+        android:pathData="M48,37 C48,34 44,32 42,34 C40,36 42,39 48,43 C54,39 56,36 54,34 C52,32 48,34 48,37 Z" />
+</vector>
