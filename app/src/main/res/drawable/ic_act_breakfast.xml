@@ -1,0 +1,30 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp" android:height="28dp"
+    android:viewportWidth="28" android:viewportHeight="28">
+    <!-- Kibble mound -->
+    <path
+        android:fillColor="#FFC48952"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round"
+        android:pathData="M7,15 C7,12 10,10.5 14,10.5 C18,10.5 21,12 21,15 Z" />
+    <!-- Ceramic bowl body -->
+    <path
+        android:fillColor="#FFF1D8B3"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M5,15 L23,15 L25,21 C25,22.5 23.5,23.5 21.5,23.5 L6.5,23.5 C4.5,23.5 3,22.5 3,21 Z" />
+    <!-- Bowl rim stripe -->
+    <path
+        android:strokeColor="#FFD4963C"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M7,19.5 L21,19.5" />
+    <!-- Rising warm steam curls -->
+    <path
+        android:strokeColor="#FFD4963C"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M10.5,8.5 C9.8,7.3 11.2,6.2 10.5,5 M14,7.8 C13.3,6.6 14.7,5.5 14,4.2 M17.5,8.5 C16.8,7.3 18.2,6.2 17.5,5" />
+</vector>

@@ -1,0 +1,29 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp" android:height="28dp"
+    android:viewportWidth="28" android:viewportHeight="28">
+    <!-- Golden crescent moon -->
+    <path
+        android:fillColor="#FFF2C97D"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.4"
+        android:strokeLineJoin="round"
+        android:pathData="M14.5,4.2 C11.5,4.8 9.8,7.8 10.8,10.8 C11.8,13.5 15,14.5 17.5,13 C15,13.2 13,11.4 13,8.9 C13,6.8 13.6,5.3 14.5,4.2 Z" />
+    <!-- Tiny evening sparkle -->
+    <path
+        android:strokeColor="#FFD4963C"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:pathData="M20.5,6.5 L20.5,9.5 M19,8 L22,8" />
+    <!-- Terracotta dinner bowl -->
+    <path
+        android:fillColor="#FFD47D5B"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M5,15.5 L23,15.5 L25,21.5 C25,22.8 23.8,23.5 22,23.5 L6,23.5 C4.2,23.5 3,22.8 3,21.5 Z" />
+    <path
+        android:strokeColor="#FFFFE5C8"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M7.5,19.5 L20.5,19.5" />
+</vector>

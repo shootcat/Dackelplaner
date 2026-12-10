@@ -17,7 +17,6 @@ class ReminderReceiver : BroadcastReceiver() {
             return
         }
 
-        // Regulärer Tagesalarm: nur benachrichtigen, wenn aktiv und noch offen
         if (Prefs.isEnabled(context, id) && !Prefs.isDone(context, id)) {
             Notifier.show(context, r, withActions = true, isSnooze = false)
         }

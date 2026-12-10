@@ -19,16 +19,16 @@ object Prefs {
     private fun today() = LocalDate.now().toString()
     private fun nowTime() = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm", Locale.GERMANY))
 
-    /** Einmalige Migration von v1.1: entfernt alten 15:00-Alarm (ID 5) und speichert editierbare Liste. */
+    /** Einmalige Migration: entfernt alten 15:00-Alarm (ID 5) und ergänzt iconKey für bestehende Termine. */
     fun ensureInitialized(ctx: Context) {
         val s = sp(ctx)
-        if (s.getInt("schema_version", 1) < 2) {
+        if (s.getInt("schema_version", 1) < 3) {
             AlarmScheduler.cancelById(ctx, 5)
             AlarmScheduler.cancelSnoozeById(ctx, 5)
             if (!s.contains("reminders_json")) {
                 saveReminders(ctx, Schedule.defaultItems)
             }
-            s.edit().putInt("schema_version", 2).apply()
+            s.edit().putInt("schema_version", 3).apply()
         }
         ensureTodayFresh(ctx)
     }
@@ -56,15 +56,19 @@ object Prefs {
             val list = mutableListOf<Reminder>()
             for (i in 0 until arr.length()) {
                 val o = arr.getJSONObject(i)
+                val title = o.getString("title")
+                val emoji = o.optString("emoji", "🐾")
+                val storedIcon = o.optString("iconKey", "")
                 list += Reminder(
                     id = o.getInt("id"),
                     hour = o.getInt("hour"),
                     minute = o.getInt("minute"),
-                    title = o.getString("title"),
-                    text = o.optString("text", o.getString("title")),
-                    emoji = o.optString("emoji", "🐾"),
+                    title = title,
+                    text = o.optString("text", title),
+                    emoji = emoji,
                     color = o.optInt("color", Schedule.CARAMEL),
-                    note = o.optString("note", "")
+                    note = o.optString("note", ""),
+                    iconKey = storedIcon.ifEmpty { Schedule.inferIconKey(emoji, title) }
                 )
             }
             list.sortedBy { it.minuteOfDay }
@@ -87,6 +91,7 @@ object Prefs {
                 put("emoji", r.emoji)
                 put("color", r.color)
                 put("note", r.note)
+                put("iconKey", r.resolvedIconKey)
             })
         }
         sp(ctx).edit().putString("reminders_json", arr.toString()).apply()
@@ -149,7 +154,6 @@ object Prefs {
                 emptyMap()
             }
         }
-        // Fallback für Migration aus v1.1 am selben Tag
         if (s.getString("done_date", null) == today()) {
             val oldIds = s.getStringSet("done_ids", emptySet()) ?: emptySet()
             return oldIds.mapNotNull { it.toIntOrNull() }.associateWith { "" }
@@ -160,8 +164,6 @@ object Prefs {
     fun doneToday(ctx: Context): Set<Int> = doneTodayMap(ctx).keys
 
     fun isDone(ctx: Context, id: Int): Boolean = id in doneTodayMap(ctx)
-
-    fun doneTime(ctx: Context, id: Int): String? = doneTodayMap(ctx)[id]?.takeIf { it.isNotEmpty() }
 
     fun setDone(ctx: Context, id: Int, done: Boolean) {
         ensureTodayFresh(ctx)
@@ -202,7 +204,6 @@ object Prefs {
             put("done", doneCount)
             put("total", totalCount)
         })
-        // Ältere Einträge über 30 Tage aufräumen
         val cutoff = LocalDate.now().minusDays(30)
         val removeKeys = mutableListOf<String>()
         val keys = history.keys()
@@ -236,7 +237,6 @@ object Prefs {
         }
     }
 
-    /** Zählt aufeinanderfolgende Tage mit mindestens 75 % erledigten Terminen. */
     fun currentStreak(ctx: Context): Int {
         updateTodayHistory(ctx)
         val history = loadHistoryObject(ctx)
@@ -250,7 +250,6 @@ object Prefs {
             if (passed) {
                 streak++
             } else if (i > 0) {
-                // Heute darf noch unfertig sein, ohne die laufende Serie abzubrechen
                 break
             }
             day = day.minusDays(1)
@@ -258,7 +257,7 @@ object Prefs {
         return streak
     }
 
-    // ---------- Schnell-Tracker (Pipi, Häufchen, Leckerli, Wasser) ----------
+    // ---------- Schnell-Tracker ----------
     private fun loadTrackersObject(ctx: Context): JSONObject {
         ensureTodayFresh(ctx)
         val raw = sp(ctx).getString("trackers_json", null) ?: return JSONObject()

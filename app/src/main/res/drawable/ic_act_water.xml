@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp" android:height="28dp"
+    android:viewportWidth="28" android:viewportHeight="28">
+    <!-- Bowl body -->
+    <path
+        android:fillColor="#FFF1D8B3"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.6"
+        android:strokeLineJoin="round"
+        android:pathData="M4.5,12.5 L23.5,12.5 L25,20 C25,22 23.2,23 21,23 L7,23 C4.8,23 3,22 3,20 Z" />
+    <!-- Water ellipse on top -->
+    <path
+        android:fillColor="#FFB7D1D3"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.5"
+        android:pathData="M4.5,12.5a9.5,3.2 0 1,0 19,0a9.5,3.2 0 1,0 -19,0" />
+    <!-- Ripple highlight -->
+    <path
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="1.3"
+        android:strokeLineCap="round"
+        android:pathData="M9.5,12.5 C11.5,11.6 16.5,11.6 18.5,12.5" />
+</vector>

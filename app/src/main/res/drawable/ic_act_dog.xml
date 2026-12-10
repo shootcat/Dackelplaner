@@ -1,0 +1,42 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp" android:height="28dp"
+    android:viewportWidth="28" android:viewportHeight="28">
+    <!-- Floppy black ears -->
+    <path
+        android:fillColor="#FF1B1817"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.2"
+        android:pathData="M8.5,8.5 C5,9.5 4,14 5.5,17 C7,18 9,16.5 9.5,13.5 Z" />
+    <path
+        android:fillColor="#FF1B1817"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.2"
+        android:pathData="M19.5,8.5 C23,9.5 24,14 22.5,17 C21,18 19,16.5 18.5,13.5 Z" />
+    <!-- Black dog head -->
+    <path
+        android:fillColor="#FF262220"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.3"
+        android:pathData="M8,12 C8,7.5 10.7,5.5 14,5.5 C17.3,5.5 20,7.5 20,12 C20,16.8 17.5,20.5 14,20.5 C10.5,20.5 8,16.8 8,12 Z" />
+    <!-- Red collar band -->
+    <path
+        android:fillColor="#FFD12C35"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.1"
+        android:pathData="M9.5,20 C11,21.5 17,21.5 18.5,20 L18.5,22.8 C16.5,24 11.5,24 9.5,22.8 Z" />
+    <!-- Silvery-white chin frosting -->
+    <path
+        android:fillColor="#FFEBE4DA"
+        android:pathData="M11.6,18.2 C12.5,19.4 15.5,19.4 16.4,18.2 C15.6,19.9 12.4,19.9 11.6,18.2 Z" />
+    <!-- Warm amber eyes -->
+    <path
+        android:fillColor="#FFA86228"
+        android:pathData="M10.3,12.2a1.3,1.3 0 1,0 2.6,0a1.3,1.3 0 1,0 -2.6,0 M15.1,12.2a1.3,1.3 0 1,0 2.6,0a1.3,1.3 0 1,0 -2.6,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M11.5,11.7a0.4,0.4 0 1,0 0.8,0a0.4,0.4 0 1,0 -0.8,0 M16.3,11.7a0.4,0.4 0 1,0 0.8,0a0.4,0.4 0 1,0 -0.8,0" />
+    <!-- Black nose -->
+    <path
+        android:fillColor="#FF121010"
+        android:pathData="M12.4,16.2a1.6,1.2 0 1,0 3.2,0a1.6,1.2 0 1,0 -3.2,0" />
+</vector>

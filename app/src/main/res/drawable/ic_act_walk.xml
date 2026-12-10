@@ -1,0 +1,38 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp" android:height="28dp"
+    android:viewportWidth="28" android:viewportHeight="28">
+    <!-- Red leash loop -->
+    <path
+        android:fillColor="#FFE6565B"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M14,13 L20.5,6.5 C22.2,4.8 24.5,6.2 23.5,8.5 C22.5,10.8 18.5,14 14,15 Z" />
+    <path
+        android:fillColor="#FFF7F1E5"
+        android:pathData="M16.5,12.2 L20.8,8.0 C21.5,7.3 22.3,7.9 21.8,8.8 C21.2,9.8 18.8,11.8 16.5,12.2 Z" />
+    <!-- Leash strap to clasp -->
+    <path
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.6"
+        android:strokeLineCap="round"
+        android:pathData="M13.5,13.5 L8.5,18.5" />
+    <!-- Silver clasp -->
+    <path
+        android:fillColor="#FFD8CFC2"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.4"
+        android:pathData="M5.5,19.5 L8,17 L10,19 L7.5,21.5 C6.7,22.3 5.5,22 5.2,21.2 C4.9,20.5 5.1,19.9 5.5,19.5 Z" />
+    <!-- Red dog collar ring -->
+    <path
+        android:fillColor="#FFD12C35"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.5"
+        android:pathData="M13,20.5a5.5,2.6 0 1,0 11,0a5.5,2.6 0 1,0 -11,0" />
+    <path
+        android:fillColor="#FFF7F1E5"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.2"
+        android:pathData="M15.3,20.5a3.2,1.2 0 1,0 6.4,0a3.2,1.2 0 1,0 -6.4,0" />
+</vector>

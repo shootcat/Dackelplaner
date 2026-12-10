@@ -31,6 +31,7 @@ import android.view.animation.OvershootInterpolator
 import android.widget.EditText
 import android.widget.FrameLayout
 import android.widget.HorizontalScrollView
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -104,7 +105,6 @@ class MainActivity : Activity() {
             FrameLayout.LayoutParams.MATCH_PARENT, FrameLayout.LayoutParams.MATCH_PARENT
         ))
 
-        // Schwebender "+ Termin"-Button für Tab 1
         fabAdd = tv("+ Termin", 14.5f, Color.WHITE, true).apply {
             setPadding(dp(20), dp(13), dp(20), dp(13))
             background = GradientDrawable(
@@ -130,7 +130,6 @@ class MainActivity : Activity() {
             LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f
         ))
 
-        // Trennlinie & warme Beige-Navigationsleiste
         val divider = View(this).apply { setBackgroundColor(col(R.color.outline)) }
         root.addView(divider, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(1)))
 
@@ -197,6 +196,27 @@ class MainActivity : Activity() {
         }
     }
 
+    private fun iv(resId: Int, tintColor: Int? = null) = ImageView(this).apply {
+        setImageResource(resId)
+        scaleType = ImageView.ScaleType.FIT_CENTER
+        if (tintColor != null) {
+            imageTintList = ColorStateList.valueOf(tintColor)
+        }
+    }
+
+    private fun activityIconBadge(iconKey: String, accentColor: Int, boxDp: Int = 48, iconDp: Int = 28): FrameLayout {
+        val frame = FrameLayout(this).apply {
+            background = GradientDrawable().apply {
+                cornerRadius = dpf(16f)
+                setColor(alpha(accentColor, 0x24))
+                setStroke(dp(1), alpha(accentColor, 0x35))
+            }
+        }
+        val img = iv(Schedule.iconResFor(iconKey))
+        frame.addView(img, FrameLayout.LayoutParams(dp(iconDp), dp(iconDp), Gravity.CENTER))
+        return frame
+    }
+
     private fun lp(bottom: Int = 0) = LinearLayout.LayoutParams(
         LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT
     ).apply { bottomMargin = dp(bottom) }
@@ -224,16 +244,17 @@ class MainActivity : Activity() {
     private fun renderNavBar() {
         navBar.removeAllViews()
         val tabs = listOf(
-            Triple(0, "🐾", "Heute"),
-            Triple(1, "⏱️", "Hund & Timer"),
-            Triple(2, "📊", "Verlauf")
+            Triple(0, R.drawable.ic_ui_nav_home, "Heute"),
+            Triple(1, R.drawable.ic_ui_nav_timer, "Hund & Timer"),
+            Triple(2, R.drawable.ic_ui_nav_stats, "Verlauf")
         )
-        tabs.forEach { (idx, emoji, label) ->
+        tabs.forEach { (idx, iconRes, label) ->
             val selected = currentTab == idx
+            val fgColor = if (selected) col(R.color.text) else col(R.color.subtext)
             val item = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER
-                setPadding(dp(12), dp(9), dp(12), dp(9))
+                setPadding(dp(10), dp(9), dp(10), dp(9))
                 background = GradientDrawable().apply {
                     cornerRadius = dpf(20f)
                     setColor(if (selected) col(R.color.accent_soft) else Color.TRANSPARENT)
@@ -247,9 +268,9 @@ class MainActivity : Activity() {
                     }
                 }
             }
-            item.addView(tv(emoji, 15f, col(R.color.text)))
-            item.addView(tv(label, 13f, if (selected) col(R.color.text) else col(R.color.subtext), bold = selected).apply {
-                setPadding(dp(5), 0, 0, 0)
+            item.addView(iv(iconRes, fgColor), LinearLayout.LayoutParams(dp(18), dp(18)))
+            item.addView(tv(label, 12.5f, fgColor, bold = selected).apply {
+                setPadding(dp(6), 0, 0, 0)
             })
             navBar.addView(item, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply {
                 marginStart = dp(3)
@@ -281,7 +302,7 @@ class MainActivity : Activity() {
     }
 
     // =========================================================================
-    // TAB 1: HEUTE (Tagesplan + Dackel-Header + Schnell-Tracker)
+    // TAB 1: HEUTE
     // =========================================================================
     private fun renderTodayTab() {
         val reminders = Prefs.getReminders(this)
@@ -304,7 +325,8 @@ class MainActivity : Activity() {
                 setPadding(dp(20), dp(28), dp(20), dp(28))
                 background = cardBox()
             }
-            empty.addView(tv("🐾 Noch keine Termine geplant", 16f, col(R.color.text), true))
+            empty.addView(iv(R.drawable.ic_act_dog), LinearLayout.LayoutParams(dp(42), dp(42)).apply { bottomMargin = dp(8) })
+            empty.addView(tv("Noch keine Termine geplant", 16f, col(R.color.text), true))
             empty.addView(tv("Tippe unten rechts auf + Termin, um deinen Dackel-Alltag anzulegen.", 13.5f, col(R.color.subtext)).apply {
                 gravity = Gravity.CENTER
                 setPadding(0, dp(6), 0, 0)
@@ -352,7 +374,7 @@ class MainActivity : Activity() {
 
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(20), dp(18), dp(18), dp(16))
+            setPadding(dp(20), dp(18), dp(16), dp(16))
             background = GradientDrawable(
                 GradientDrawable.Orientation.TL_BR,
                 intArrayOf(col(R.color.header_start), col(R.color.header_mid), col(R.color.header_end))
@@ -367,9 +389,9 @@ class MainActivity : Activity() {
 
         val hour = LocalTime.now().hour
         val greeting = when {
-            hour < 11 -> "Guten Morgen ☀️"
-            hour < 18 -> "Schönen Tag 🌤️"
-            else -> "Gemütlichen Abend 🌙"
+            hour < 11 -> "Guten Morgen"
+            hour < 18 -> "Schönen Tag"
+            else -> "Gemütlichen Abend"
         }
         val date = LocalDate.now().format(DateTimeFormatter.ofPattern("EEEE, d. MMMM", Locale.GERMAN))
         val cream = 0xFFFFFBF4.toInt()
@@ -381,7 +403,7 @@ class MainActivity : Activity() {
             setPadding(0, dp(2), 0, dp(2))
         })
         val subtitle = if (dog.name != "Unser Dackel" && dog.name.isNotBlank()) {
-            "🐾 ${dog.name} · $date"
+            "${dog.name} · $date"
         } else {
             date
         }
@@ -394,7 +416,7 @@ class MainActivity : Activity() {
             setPadding(0, dp(10), 0, 0)
         }
         val statusPill = tv(
-            if (allDone) "Alles geschafft 🎉" else "$done von $total · $pct%",
+            if (allDone) "Alles geschafft!" else "$done von $total · $pct%",
             12.5f, cream, bold = true
         ).apply {
             setPadding(dp(11), dp(5), dp(11), dp(5))
@@ -405,7 +427,9 @@ class MainActivity : Activity() {
         }
         statusRow.addView(statusPill)
 
-        val shareBtn = tv("📤 Teilen", 12f, cream, bold = true).apply {
+        val shareBtn = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(10), dp(5), dp(10), dp(5))
             background = GradientDrawable().apply {
                 cornerRadius = dpf(14f)
@@ -417,6 +441,8 @@ class MainActivity : Activity() {
                 shareFamilyUpdate()
             }
         }
+        shareBtn.addView(iv(R.drawable.ic_ui_share, cream), LinearLayout.LayoutParams(dp(13), dp(13)))
+        shareBtn.addView(tv("Teilen", 12f, cream, bold = true).apply { setPadding(dp(5), 0, 0, 0) })
         statusRow.addView(shareBtn, LinearLayout.LayoutParams(
             LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT
         ).apply { marginStart = dp(8) })
@@ -426,9 +452,9 @@ class MainActivity : Activity() {
 
         val dackel = DackelIllustrationView(this).apply {
             celebrate = allDone
-            contentDescription = "Dackel Illustration"
+            contentDescription = "Schwarzer Dackel mit rotem Geschirr"
         }
-        topRow.addView(dackel, LinearLayout.LayoutParams(dp(98), dp(90)))
+        topRow.addView(dackel, LinearLayout.LayoutParams(dp(104), dp(96)))
 
         tailAnimator = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = if (allDone) 1200L else 2200L
@@ -440,7 +466,6 @@ class MainActivity : Activity() {
 
         box.addView(topRow)
 
-        // Dackel-Fortschrittspfad unten im Header
         val track = DackelProgressTrackView(this)
         val target = if (total == 0) 0f else done.toFloat() / total
         track.progress = lastProgress
@@ -454,7 +479,7 @@ class MainActivity : Activity() {
         }
         lastProgress = target
         box.addView(track, LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, dp(22)
+            LinearLayout.LayoutParams.MATCH_PARENT, dp(24)
         ).apply { topMargin = dp(10) })
 
         return box
@@ -475,16 +500,15 @@ class MainActivity : Activity() {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(14), dp(12), dp(12), dp(12))
+            setPadding(dp(12), dp(12), dp(12), dp(12))
             background = cardBox(col(R.color.accent_soft), alpha(next.color, 0x66), 20f)
         }
 
-        card.addView(tv(next.emoji, 21f, col(R.color.text)).apply {
-            setPadding(0, 0, dp(10), 0)
-        })
+        val iconBox = activityIconBadge(next.resolvedIconKey, next.color, 42, 26)
+        card.addView(iconBox, LinearLayout.LayoutParams(dp(42), dp(42)).apply { marginEnd = dp(10) })
 
         val mid = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
-        mid.addView(tv("ALS NÄCHSTES · $countdown", 11f, col(R.color.accent), bold = true).apply {
+        mid.addView(tv("ALS NÄCHSTES · $countdown", 10.5f, col(R.color.accent), bold = true).apply {
             letterSpacing = 0.08f
         })
         mid.addView(tv("${next.timeLabel} · ${next.title}", 15.5f, col(R.color.text), bold = true))
@@ -543,13 +567,15 @@ class MainActivity : Activity() {
         }
 
         val items = listOf(
-            Triple("pee", "💧", "Pipi"),
-            Triple("poop", "💩", "Häufchen"),
-            Triple("treat", "🦴", "Leckerli"),
-            Triple("water", "🥣", "Wasser")
+            Triple("pee", R.drawable.ic_act_pee, "Pipi" to "💧"),
+            Triple("poop", R.drawable.ic_act_poop, "Häufchen" to "🌿"),
+            Triple("treat", R.drawable.ic_act_treat, "Leckerli" to "🦴"),
+            Triple("water", R.drawable.ic_act_water, "Wasser" to "🥣")
         )
 
-        items.forEachIndexed { index, (key, emoji, label) ->
+        items.forEachIndexed { index, (key, iconRes, labelPair) ->
+            val label = labelPair.first
+            val emoji = labelPair.second
             val state = Prefs.getTracker(this, key)
             val tile = LinearLayout(this).apply {
                 orientation = LinearLayout.VERTICAL
@@ -574,9 +600,9 @@ class MainActivity : Activity() {
                     true
                 }
             }
-            tile.addView(tv(emoji, 19f, col(R.color.text)))
+            tile.addView(iv(iconRes), LinearLayout.LayoutParams(dp(26), dp(26)))
             tile.addView(tv(label, 11.5f, col(R.color.text), bold = true).apply {
-                setPadding(0, dp(3), 0, dp(1))
+                setPadding(0, dp(4), 0, dp(1))
             })
             val sub = if (state.count > 0) {
                 if (state.lastTime.isNotEmpty()) "${state.count}× · ${state.lastTime}" else "${state.count}×"
@@ -618,15 +644,7 @@ class MainActivity : Activity() {
             isFocusable = true
         }
 
-        val icon = TextView(this).apply {
-            text = r.emoji
-            textSize = 21f
-            gravity = Gravity.CENTER
-            background = GradientDrawable().apply {
-                cornerRadius = dpf(16f)
-                setColor(alpha(r.color, 0x26))
-            }
-        }
+        val icon = activityIconBadge(r.resolvedIconKey, r.color, 48, 28)
         row.addView(icon, LinearLayout.LayoutParams(dp(48), dp(48)))
 
         val middle = LinearLayout(this).apply {
@@ -676,18 +694,17 @@ class MainActivity : Activity() {
         }
         row.addView(middle, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
 
-        val bell = TextView(this).apply {
-            text = if (enabled) "🔔" else "🔕"
-            textSize = 17f
-            alpha = if (enabled) 0.9f else 0.35f
-            gravity = Gravity.CENTER
-            contentDescription = if (enabled) "Erinnerung ausschalten" else "Erinnerung einschalten"
+        val bellWrap = FrameLayout(this).apply {
             background = ripple(col(R.color.subtext), dpf(20f))
-            setOnClickListener {
-                toggleReminderEnabled(r)
-            }
+            contentDescription = if (enabled) "Erinnerung ausschalten" else "Erinnerung einschalten"
+            setOnClickListener { toggleReminderEnabled(r) }
         }
-        row.addView(bell, LinearLayout.LayoutParams(dp(38), dp(40)))
+        val bellIcon = iv(
+            if (enabled) R.drawable.ic_ui_bell_on else R.drawable.ic_ui_bell_off,
+            if (enabled) col(R.color.subtext) else alpha(col(R.color.subtext), 0x70)
+        )
+        bellWrap.addView(bellIcon, FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER))
+        row.addView(bellWrap, LinearLayout.LayoutParams(dp(38), dp(40)))
 
         val checkContainer = FrameLayout(this).apply {
             background = ripple(r.color, dpf(22f))
@@ -713,13 +730,11 @@ class MainActivity : Activity() {
                 .setInterpolator(OvershootInterpolator(2.4f)).start()
         }
 
-        // Direktes Abhaken über den Kreis
         checkContainer.setOnClickListener {
             it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             toggleReminderDone(r, !done)
         }
 
-        // Karte antippen öffnet das Aktionsmenü (Schlummern, Bearbeiten, Löschen)
         row.setOnClickListener {
             it.performHapticFeedback(HapticFeedbackConstants.VIRTUAL_KEY)
             showReminderActionsDialog(r, done)
@@ -759,17 +774,17 @@ class MainActivity : Activity() {
     private fun warnings(): View? {
         val items = mutableListOf<Pair<String, () -> Unit>>()
         if (!Notifier.hasPermission(this)) {
-            items += "⚠️  Benachrichtigungen erlauben" to { openNotificationSettings() }
+            items += "Benachrichtigungen erlauben" to { openNotificationSettings() }
         }
         if (Build.VERSION.SDK_INT >= 31 &&
             !getSystemService(AlarmManager::class.java).canScheduleExactAlarms()
         ) {
-            items += "⏰  Exakte Alarme erlauben" to {
+            items += "Exakte Alarme erlauben" to {
                 startActivity(Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:$packageName")))
             }
         }
         if (!getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(packageName)) {
-            items += "🔋  Akku-Optimierung ausschalten (empfohlen)" to {
+            items += "Akku-Optimierung ausschalten (empfohlen)" to {
                 startActivity(Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:$packageName")))
             }
         }
@@ -784,7 +799,7 @@ class MainActivity : Activity() {
             setPadding(0, 0, 0, dp(4))
         })
         items.forEach { (label, action) ->
-            box.addView(tv(label, 14.5f, col(R.color.warn_text), bold = true).apply {
+            box.addView(tv("• $label", 14.5f, col(R.color.warn_text), bold = true).apply {
                 setPadding(0, dp(7), 0, dp(7))
                 background = ripple(col(R.color.warn_text), dpf(8f))
                 setOnClickListener { action() }
@@ -794,7 +809,7 @@ class MainActivity : Activity() {
     }
 
     // =========================================================================
-    // TAB 2: HUND & TIMER (Gassi-/Spiel-Timer + Pinnwand + Steckbrief)
+    // TAB 2: HUND & TIMER
     // =========================================================================
     private fun renderDogAndTimerTab() {
         content.addView(tv("Hund & Familie", 24f, col(R.color.text), bold = true, serif = true).apply {
@@ -826,7 +841,8 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        headerRow.addView(tv("⏱️ Gassi- & Spiel-Timer", 17f, col(R.color.text), bold = true),
+        headerRow.addView(iv(R.drawable.ic_ui_nav_timer, col(R.color.accent)), LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(8) })
+        headerRow.addView(tv("Gassi- & Spiel-Timer", 17f, col(R.color.text), bold = true),
             LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         headerRow.addView(tv(if (running) "Läuft" else "Bereit", 12f,
             if (running) col(R.color.sage) else col(R.color.subtext), bold = true).apply {
@@ -838,7 +854,6 @@ class MainActivity : Activity() {
         })
         card.addView(headerRow, lp(12))
 
-        // Preset-Auswahl
         val presetScroll = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
         val presetRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
         val presets = listOf(
@@ -869,7 +884,6 @@ class MainActivity : Activity() {
         presetScroll.addView(presetRow)
         card.addView(presetScroll, lp(16))
 
-        // Runder Timer-Ring
         val ringFrame = FrameLayout(this)
         val ring = ProgressRing(this).apply {
             trackColor = col(R.color.bg_soft)
@@ -882,9 +896,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
         }
-        val tText = tv("00:00", 30f, col(R.color.text), bold = true).apply {
-            gravity = Gravity.CENTER
-        }
+        val tText = tv("00:00", 30f, col(R.color.text), bold = true).apply { gravity = Gravity.CENTER }
         val sText = tv(label, 12f, col(R.color.subtext)).apply {
             gravity = Gravity.CENTER
             setPadding(0, dp(2), 0, 0)
@@ -898,14 +910,13 @@ class MainActivity : Activity() {
 
         updateTimerVisuals()
 
-        // Steuer-Buttons
         val btnRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
         }
-        val startPause = tv(if (running) "⏸ Pause" else "▶ Start", 14f, Color.WHITE, bold = true).apply {
+        val startPause = tv(if (running) "Pause" else "Start", 14f, Color.WHITE, bold = true).apply {
             gravity = Gravity.CENTER
-            setPadding(dp(22), dp(11), dp(22), dp(11))
+            setPadding(dp(26), dp(11), dp(26), dp(11))
             background = GradientDrawable().apply {
                 cornerRadius = dpf(20f)
                 setColor(if (running) col(R.color.terracotta) else col(R.color.sage))
@@ -923,8 +934,8 @@ class MainActivity : Activity() {
         }
         btnRow.addView(startPause)
 
-        val saveBtn = tv("💾 Loggen", 13.5f, col(R.color.text), bold = true).apply {
-            setPadding(dp(15), dp(11), dp(15), dp(11))
+        val saveBtn = tv("Loggen", 13.5f, col(R.color.text), bold = true).apply {
+            setPadding(dp(18), dp(11), dp(18), dp(11))
             background = cardBox(col(R.color.bg_soft), col(R.color.outline), 20f)
             foreground = ripple(col(R.color.accent), dpf(20f))
             setOnClickListener {
@@ -974,7 +985,7 @@ class MainActivity : Activity() {
             val m = rem / 60
             val s = rem % 60
             timerTimeText?.text = String.format(Locale.GERMANY, "%02d:%02d", m, s)
-            timerSubText?.text = if (rem == 0 && totalSec >= targetSec) "Geschafft! 🎉" else label
+            timerSubText?.text = if (rem == 0 && totalSec >= targetSec) "Geschafft!" else label
             timerRingView?.progress = (totalSec.toFloat() / targetSec.toFloat()).coerceIn(0f, 1f)
         } else {
             val m = totalSec / 60
@@ -999,7 +1010,7 @@ class MainActivity : Activity() {
             background = cardBox()
             elevation = dpf(1.5f)
         }
-        card.addView(tv("📌 Familien-Pinnwand", 17f, col(R.color.text), bold = true))
+        card.addView(tv("Familien-Pinnwand", 17f, col(R.color.text), bold = true))
         card.addView(tv("Futter, Medikamente, Zeckenschutz oder kurze Infos für alle", 12.5f, col(R.color.subtext)).apply {
             setPadding(0, dp(2), 0, dp(12))
         })
@@ -1099,7 +1110,8 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        top.addView(tv("🐶 Dackel-Steckbrief", 17f, col(R.color.text), bold = true),
+        top.addView(iv(R.drawable.ic_act_dog), LinearLayout.LayoutParams(dp(26), dp(26)).apply { marginEnd = dp(8) })
+        top.addView(tv("Dackel-Steckbrief", 17f, col(R.color.text), bold = true),
             LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         top.addView(tv("Bearbeiten", 12.5f, col(R.color.accent), bold = true).apply {
             setPadding(dp(10), dp(6), dp(10), dp(6))
@@ -1131,7 +1143,6 @@ class MainActivity : Activity() {
             setPadding(dp(4), 0, 0, dp(14))
         })
 
-        // 7-Tage-Chart Karte
         val stats = Prefs.last7Days(this)
         val streak = Prefs.currentStreak(this)
         val weekCard = LinearLayout(this).apply {
@@ -1144,10 +1155,10 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        weekTop.addView(tv("📅 Letzte 7 Tage", 17f, col(R.color.text), bold = true),
+        weekTop.addView(tv("Letzte 7 Tage", 17f, col(R.color.text), bold = true),
             LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         weekTop.addView(tv(
-            if (streak > 0) "🔥 $streak Tage im Takt" else "🐾 Starte deine Serie",
+            if (streak > 0) "$streak Tage im Takt" else "Starte deine Serie",
             12f, col(R.color.accent), bold = true
         ).apply {
             setPadding(dp(10), dp(5), dp(10), dp(5))
@@ -1171,7 +1182,6 @@ class MainActivity : Activity() {
         ))
         content.addView(weekCard, lp(14))
 
-        // Heutiges Protokoll
         val logCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(16), dp(18), dp(16))
@@ -1182,10 +1192,10 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        logTop.addView(tv("📝 Heutiges Protokoll", 17f, col(R.color.text), bold = true),
+        logTop.addView(tv("Heutiges Protokoll", 17f, col(R.color.text), bold = true),
             LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-        logTop.addView(tv("📤 Teilen", 12.5f, col(R.color.accent), bold = true).apply {
-            setPadding(dp(10), dp(5), dp(10), dp(5))
+        logTop.addView(tv("Teilen", 12.5f, col(R.color.accent), bold = true).apply {
+            setPadding(dp(11), dp(5), dp(11), dp(5))
             background = GradientDrawable().apply {
                 cornerRadius = dpf(12f)
                 setColor(col(R.color.accent_soft))
@@ -1208,9 +1218,6 @@ class MainActivity : Activity() {
                 row.addView(tv(entry.time, 12.5f, col(R.color.subtext), bold = true).apply {
                     setPadding(0, 0, dp(10), 0)
                 })
-                row.addView(tv(entry.emoji, 15f, col(R.color.text)).apply {
-                    setPadding(0, 0, dp(8), 0)
-                })
                 row.addView(tv(entry.text, 13.5f, col(R.color.text)),
                     LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
                 logCard.addView(row)
@@ -1218,29 +1225,28 @@ class MainActivity : Activity() {
         }
         content.addView(logCard, lp(14))
 
-        // Einstellungen & Werkzeuge
         val settingsCard = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(18), dp(16), dp(18), dp(16))
             background = cardBox()
             elevation = dpf(1.5f)
         }
-        settingsCard.addView(tv("⚙️ Werkzeuge & Einstellungen", 17f, col(R.color.text), bold = true), lp(10))
+        settingsCard.addView(tv("Werkzeuge & Einstellungen", 17f, col(R.color.text), bold = true), lp(10))
 
-        settingsCard.addView(actionRow("🔔", "Test-Benachrichtigung senden", "Prüft Ton, Vibration und Buttons") {
+        settingsCard.addView(actionRow(R.drawable.ic_ui_bell_on, "Test-Benachrichtigung senden", "Prüft Ton, Vibration und Buttons") {
             Notifier.show(
                 this,
-                Reminder(999, 0, 0, "Test-Erinnerung", "So melden sich deine Dackel-Termine!", "🐾", Schedule.CARAMEL),
+                Reminder(999, 0, 0, "Test-Erinnerung", "So melden sich deine Dackel-Termine!", "🐾", Schedule.CARAMEL, "", "dog"),
                 withActions = false
             )
             Toast.makeText(this, "Test-Benachrichtigung gesendet", Toast.LENGTH_SHORT).show()
         }, lp(8))
 
-        settingsCard.addView(actionRow("⚙️", "System-Benachrichtigungen", "Ton und Kanal in Android anpassen") {
+        settingsCard.addView(actionRow(R.drawable.ic_ui_nav_stats, "System-Benachrichtigungen", "Ton und Kanal in Android anpassen") {
             openNotificationSettings()
         }, lp(8))
 
-        settingsCard.addView(actionRow("🔄", "Heutige Haken zurücksetzen", "Setzt alle heutigen Erledigungen auf offen") {
+        settingsCard.addView(actionRow(R.drawable.ic_ui_nav_timer, "Heutige Haken zurücksetzen", "Setzt alle heutigen Erledigungen auf offen") {
             AlertDialog.Builder(this)
                 .setTitle("Heutige Haken zurücksetzen?")
                 .setMessage("Alle heutigen Häkchen werden wieder geöffnet.")
@@ -1252,7 +1258,7 @@ class MainActivity : Activity() {
                 .show()
         }, lp(8))
 
-        settingsCard.addView(actionRow("📋", "Standardplan wiederherstellen", "Lädt die 8 Standardtermine (ohne 15:00)") {
+        settingsCard.addView(actionRow(R.drawable.ic_ui_nav_home, "Standardplan wiederherstellen", "Lädt die 8 Standardtermine (ohne 15:00)") {
             AlertDialog.Builder(this)
                 .setTitle("Standardplan wiederherstellen?")
                 .setMessage("Deine eigenen Terminänderungen werden durch den Standardplan ersetzt.")
@@ -1268,7 +1274,7 @@ class MainActivity : Activity() {
         content.addView(settingsCard, lp(8))
     }
 
-    private fun actionRow(emoji: String, title: String, subtitle: String, onClick: () -> Unit): View {
+    private fun actionRow(iconRes: Int, title: String, subtitle: String, onClick: () -> Unit): View {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -1280,7 +1286,7 @@ class MainActivity : Activity() {
                 onClick()
             }
         }
-        row.addView(tv(emoji, 18f, col(R.color.text)).apply { setPadding(0, 0, dp(12), 0) })
+        row.addView(iv(iconRes, col(R.color.accent)), LinearLayout.LayoutParams(dp(20), dp(20)).apply { marginEnd = dp(12) })
         val colBox = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         colBox.addView(tv(title, 14.5f, col(R.color.text), bold = true))
         colBox.addView(tv(subtitle, 12f, col(R.color.subtext)))
@@ -1290,7 +1296,7 @@ class MainActivity : Activity() {
     }
 
     // =========================================================================
-    // DIALOGE (Aktionsmenü, Termin bearbeiten/erstellen, Steckbrief)
+    // DIALOGE
     // =========================================================================
     private fun showReminderActionsDialog(r: Reminder, done: Boolean) {
         val enabled = Prefs.isEnabled(this, r.id)
@@ -1307,7 +1313,7 @@ class MainActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
         }
-        header.addView(tv(r.emoji, 24f, col(R.color.text)).apply { setPadding(0, 0, dp(10), 0) })
+        header.addView(activityIconBadge(r.resolvedIconKey, r.color, 44, 26), LinearLayout.LayoutParams(dp(44), dp(44)).apply { marginEnd = dp(12) })
         val hCol = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         hCol.addView(tv(r.title, 18f, col(R.color.text), bold = true))
         hCol.addView(tv("${r.timeLabel} Uhr" + if (r.note.isNotEmpty()) " · ${r.note}" else "", 13f, col(R.color.subtext)))
@@ -1317,11 +1323,11 @@ class MainActivity : Activity() {
         val dialog = AlertDialog.Builder(this).setView(container).create()
         dialog.window?.setBackgroundDrawable(GradientDrawable().apply { setColor(Color.TRANSPARENT) })
 
-        fun addOption(icon: String, label: String, textColor: Int = col(R.color.text), onTap: () -> Unit) {
+        fun addOption(label: String, textColor: Int = col(R.color.text), onTap: () -> Unit) {
             val row = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                setPadding(dp(12), dp(12), dp(12), dp(12))
+                setPadding(dp(14), dp(12), dp(14), dp(12))
                 background = cardBox(col(R.color.bg), col(R.color.outline), 14f)
                 foreground = ripple(col(R.color.accent), dpf(14f))
                 setOnClickListener {
@@ -1329,22 +1335,20 @@ class MainActivity : Activity() {
                     onTap()
                 }
             }
-            row.addView(tv(icon, 16f, textColor).apply { setPadding(0, 0, dp(10), 0) })
             row.addView(tv(label, 14.5f, textColor, bold = true))
             container.addView(row, lp(8))
         }
 
-        addOption(if (done) "↩️" else "✅", if (done) "Wieder als offen markieren" else "Als erledigt abhaken") {
+        addOption(if (done) "Wieder als offen markieren" else "Als erledigt abhaken") {
             toggleReminderDone(r, !done)
         }
 
-        // Schnelle Schlummer-Leiste (+15 / +30 / +60 Min.)
         val snoozeRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
         }
         listOf(15 to "+15 Min.", 30 to "+30 Min.", 60 to "+1 Std.").forEachIndexed { idx, (mins, lbl) ->
-            val btn = tv("⏰ $lbl", 12.5f, col(R.color.text), bold = true).apply {
+            val btn = tv(lbl, 12.5f, col(R.color.text), bold = true).apply {
                 gravity = Gravity.CENTER
                 setPadding(dp(8), dp(10), dp(8), dp(10))
                 background = cardBox(col(R.color.accent_soft), col(R.color.outline), 14f)
@@ -1360,15 +1364,15 @@ class MainActivity : Activity() {
         }
         container.addView(snoozeRow, lp(8))
 
-        addOption("✏️", "Uhrzeit & Details bearbeiten") {
+        addOption("Uhrzeit & Details bearbeiten") {
             showEditReminderDialog(r)
         }
 
-        addOption(if (enabled) "🔕" else "🔔", if (enabled) "Erinnerung stummschalten" else "Erinnerung wieder einschalten") {
+        addOption(if (enabled) "Erinnerung stummschalten" else "Erinnerung wieder einschalten") {
             toggleReminderEnabled(r)
         }
 
-        addOption("🗑️", "Termin löschen", col(R.color.danger)) {
+        addOption("Termin löschen", col(R.color.danger)) {
             AlertDialog.Builder(this)
                 .setTitle("Termin löschen?")
                 .setMessage("„${r.title}“ (${r.timeLabel}) wird dauerhaft aus dem Tagesplan entfernt.")
@@ -1386,7 +1390,7 @@ class MainActivity : Activity() {
     private fun showEditReminderDialog(existing: Reminder?) {
         var selHour = existing?.hour ?: 12
         var selMin = existing?.minute ?: 0
-        var selEmoji = existing?.emoji ?: "🐾"
+        var selIconKey = existing?.resolvedIconKey ?: "walk"
         var selColor = existing?.color ?: Schedule.CARAMEL
 
         val scroll = ScrollView(this)
@@ -1402,9 +1406,8 @@ class MainActivity : Activity() {
 
         box.addView(tv(if (existing == null) "Neuer Termin" else "Termin bearbeiten", 20f, col(R.color.text), bold = true, serif = true), lp(14))
 
-        // Uhrzeit-Button
         val timeBtn = tv(
-            "🕒 Uhrzeit: ${String.format(Locale.GERMANY, "%02d:%02d", selHour, selMin)} Uhr  (antippen)",
+            "Uhrzeit: ${String.format(Locale.GERMANY, "%02d:%02d", selHour, selMin)} Uhr (antippen)",
             15f, col(R.color.text), bold = true
         ).apply {
             setPadding(dp(14), dp(12), dp(14), dp(12))
@@ -1413,13 +1416,12 @@ class MainActivity : Activity() {
                 TimePickerDialog(this@MainActivity, { _, h, m ->
                     selHour = h
                     selMin = m
-                    text = "🕒 Uhrzeit: ${String.format(Locale.GERMANY, "%02d:%02d", selHour, selMin)} Uhr  (antippen)"
+                    text = "Uhrzeit: ${String.format(Locale.GERMANY, "%02d:%02d", selHour, selMin)} Uhr (antippen)"
                 }, selHour, selMin, true).show()
             }
         }
         box.addView(timeBtn, lp(12))
 
-        // Titel
         box.addView(tv("TITEL", 11f, col(R.color.subtext), bold = true).apply { setPadding(dp(4), 0, 0, dp(4)) })
         val titleInput = EditText(this).apply {
             setText(existing?.title ?: "")
@@ -1433,7 +1435,6 @@ class MainActivity : Activity() {
         }
         box.addView(titleInput, lp(12))
 
-        // Notiz
         box.addView(tv("KURZE NOTIZ (OPTIONAL)", 11f, col(R.color.subtext), bold = true).apply { setPadding(dp(4), 0, 0, dp(4)) })
         val noteInput = EditText(this).apply {
             setText(existing?.note ?: "")
@@ -1447,33 +1448,34 @@ class MainActivity : Activity() {
         }
         box.addView(noteInput, lp(14))
 
-        // Emoji-Auswahl
-        box.addView(tv("SYMBOL", 11f, col(R.color.subtext), bold = true).apply { setPadding(dp(4), 0, 0, dp(6)) })
-        val emojiViews = mutableListOf<Pair<String, TextView>>()
-        val emojiScroll = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
-        val emojiRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
-        fun refreshEmojiSelection() {
-            emojiViews.forEach { (e, v) ->
-                v.background = GradientDrawable().apply {
+        // Stylische Vektor-Icon-Auswahl
+        box.addView(tv("ICON", 11f, col(R.color.subtext), bold = true).apply { setPadding(dp(4), 0, 0, dp(6)) })
+        val iconViews = mutableListOf<Pair<String, FrameLayout>>()
+        val iconScroll = HorizontalScrollView(this).apply { isHorizontalScrollBarEnabled = false }
+        val iconRow = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL }
+        fun refreshIconSelection() {
+            iconViews.forEach { (k, frame) ->
+                val isSel = k == selIconKey
+                frame.background = GradientDrawable().apply {
                     cornerRadius = dpf(14f)
-                    setColor(if (e == selEmoji) col(R.color.accent_soft) else col(R.color.bg))
-                    setStroke(if (e == selEmoji) dp(2) else dp(1), if (e == selEmoji) selColor else col(R.color.outline))
+                    setColor(if (isSel) alpha(selColor, 0x2A) else col(R.color.bg))
+                    setStroke(if (isSel) dp(2) else dp(1), if (isSel) selColor else col(R.color.outline))
                 }
             }
         }
-        Schedule.emojiChoices.forEach { e ->
-            val v = tv(e, 20f, col(R.color.text)).apply {
-                gravity = Gravity.CENTER
+        Schedule.iconChoices.forEach { opt ->
+            val frame = FrameLayout(this).apply {
                 setOnClickListener {
-                    selEmoji = e
-                    refreshEmojiSelection()
+                    selIconKey = opt.key
+                    refreshIconSelection()
                 }
             }
-            emojiViews += e to v
-            emojiRow.addView(v, LinearLayout.LayoutParams(dp(42), dp(42)).apply { marginEnd = dp(6) })
+            frame.addView(iv(opt.drawableRes), FrameLayout.LayoutParams(dp(26), dp(26), Gravity.CENTER))
+            iconViews += opt.key to frame
+            iconRow.addView(frame, LinearLayout.LayoutParams(dp(46), dp(46)).apply { marginEnd = dp(7) })
         }
-        emojiScroll.addView(emojiRow)
-        box.addView(emojiScroll, lp(14))
+        iconScroll.addView(iconRow)
+        box.addView(iconScroll, lp(14))
 
         // Farb-Auswahl
         box.addView(tv("FARBE", 11f, col(R.color.subtext), bold = true).apply { setPadding(dp(4), 0, 0, dp(6)) })
@@ -1487,7 +1489,7 @@ class MainActivity : Activity() {
                     if (c == selColor) setStroke(dp(3), col(R.color.text))
                 }
             }
-            refreshEmojiSelection()
+            refreshIconSelection()
         }
         Schedule.palette.forEach { (_, c) ->
             val dot = View(this).apply {
@@ -1532,9 +1534,10 @@ class MainActivity : Activity() {
                     minute = selMin,
                     title = cleanTitle,
                     text = if (cleanNote.isNotEmpty()) "$cleanTitle ($cleanNote)" else "Zeit für: $cleanTitle",
-                    emoji = selEmoji,
+                    emoji = Schedule.emojiFor(selIconKey),
                     color = selColor,
-                    note = cleanNote
+                    note = cleanNote,
+                    iconKey = selIconKey
                 )
                 Prefs.upsertReminder(this@MainActivity, newReminder)
                 dialog.dismiss()
@@ -1649,7 +1652,7 @@ class MainActivity : Activity() {
             }
             append("💧 Pipi: ${pee.count}×")
             if (pee.lastTime.isNotEmpty()) append(" (${pee.lastTime})")
-            append(" · 💩 Häufchen: ${poop.count}×")
+            append(" · 🌿 Häufchen: ${poop.count}×")
             if (poop.lastTime.isNotEmpty()) append(" (${poop.lastTime})")
             append(" · 🦴 Leckerlis: ${treat.count}×")
             if (water.count > 0) append(" · 🥣 Wasser: ${water.lastTime}")

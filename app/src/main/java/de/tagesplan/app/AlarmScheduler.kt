@@ -25,7 +25,6 @@ object AlarmScheduler {
         setAlarm(am, trigger, pi)
     }
 
-    /** Einmalige Schlummer-Erinnerung in X Minuten (lässt den regulären Tagesplan unberührt). */
     fun scheduleSnooze(ctx: Context, r: Reminder, minutes: Int) {
         val am = ctx.getSystemService(AlarmManager::class.java)
         val trigger = System.currentTimeMillis() + minutes * 60_000L
@@ -54,7 +53,6 @@ object AlarmScheduler {
         }
     }
 
-    /** Nächster Zeitpunkt (heute oder morgen), berücksichtigt Sommer- und Winterzeit. */
     private fun nextTrigger(r: Reminder): Long {
         val now = ZonedDateTime.now()
         var t = now.withHour(r.hour).withMinute(r.minute).withSecond(0).withNano(0)

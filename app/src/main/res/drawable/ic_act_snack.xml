@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="28dp" android:height="28dp"
+    android:viewportWidth="28" android:viewportHeight="28">
+    <!-- Cozy crate body -->
+    <path
+        android:fillColor="#FFEAC9A2"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round"
+        android:pathData="M5,11 L21,11 C22.1,11 23,11.9 23,13 L23,21 C23,22.1 22.1,23 21,23 L5,23 C3.9,23 3,22.1 3,21 L3,13 C3,11.9 3.9,11 5,11 Z" />
+    <!-- Crate roof & handle -->
+    <path
+        android:fillColor="#FFD4A06C"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.5"
+        android:strokeLineJoin="round"
+        android:pathData="M5,11 L7,7.5 L19,7.5 L21,11 Z" />
+    <path
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.5"
+        android:strokeLineCap="round"
+        android:pathData="M10.5,7.5 C10.5,5.2 15.5,5.2 15.5,7.5" />
+    <!-- Crate door window -->
+    <path
+        android:fillColor="#FFFFFBF4"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.3"
+        android:pathData="M6,13.5 L12.5,13.5 L12.5,22.5 L6,22.5 Z" />
+    <path
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.2"
+        android:pathData="M9.2,13.5 L9.2,22.5 M6,18 L12.5,18" />
+    <!-- Little bone snack in front -->
+    <path
+        android:fillColor="#FFF7E2C2"
+        android:strokeColor="#FF3A281C"
+        android:strokeWidth="1.4"
+        android:strokeLineJoin="round"
+        android:pathData="M16.5,20.5 C15.4,19.8 14.5,20.5 14.8,21.5 C14.5,22.5 15.4,23.2 16.5,22.5 L22.5,22.5 C23.6,23.2 24.5,22.5 24.2,21.5 C24.5,20.5 23.6,19.8 22.5,20.5 Z" />
+</vector>

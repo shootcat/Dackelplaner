@@ -3,36 +3,73 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Sanfter cremefarbener Hintergrundkreis -->
+    <!-- Warm cream halo circle -->
     <path
-        android:fillColor="#26FFF7EA"
-        android:pathData="M24,54a30,30 0 1,0 60,0a30,30 0 1,0 -60,0" />
-    <!-- Dackel-Schwanz -->
+        android:fillColor="#FFFFFBF4"
+        android:pathData="M21,54a33,33 0 1,0 66,0a33,33 0 1,0 -66,0" />
+    <!-- Ground shadow -->
     <path
-        android:fillColor="#FFFFF8EE"
-        android:pathData="M24,54 C19,49 18,43 21,41 C23,40 25,44 28,49 Z" />
-    <!-- Dackel-Koerper, Hals, Kopf & Schnauze -->
+        android:fillColor="#FFDCCAB3"
+        android:pathData="M28,77a26,4.5 0 1,0 52,0a26,4.5 0 1,0 -52,0" />
+    <!-- Curved black tail -->
     <path
-        android:fillColor="#FFFFF8EE"
-        android:pathData="M25,53 C25,47 30,45 36,45 L62,45 C65,45 67,41 69,36 C71,32 76,30 81,32 C85,33 89,37 92,39 C93,40 93,43 90,45 C86,47 81,47 78,48 C76,54 73,59 68,60 L67,72 C67,74 65,75 63,75 C61,75 60,74 60,72 L60,61 L37,61 L35,72 C35,74 33,75 31,75 C29,75 28,74 28,72 L29,59 C26,58 25,56 25,53 Z" />
-    <!-- Schlappohr (warmes Kastanienbraun) -->
+        android:fillColor="#FF1F1C1B"
+        android:pathData="M25,58 C18,54 16,47 19,44 C21,43 23,48 28,53 Z" />
+    <!-- Sleek black body, neck, head & snout -->
     <path
-        android:fillColor="#FF7A4424"
-        android:pathData="M71,36 C68,36 65,42 66,49 C67,53 71,54 74,51 C76,48 76,40 74,37 C73,36 72,36 71,36 Z" />
-    <!-- Auge -->
+        android:fillColor="#FF221E1D"
+        android:pathData="M26,57 C26,51 31,49 38,49 L60,49 C63,49 65,43 67,37 C69,31 75,29 80,31 C85,33 89,37 92,40 C93,41 92,45 89,47 C85,49 80,49 77,50 C75,56 72,62 67,64 L66,75 C66,77 64,78 62,78 C60,78 59,77 59,75 L59,64 L38,64 L36,75 C36,77 34,78 32,78 C30,78 29,77 29,75 L30,63 C27,62 26,60 26,57 Z" />
+    <!-- Subtle glossy black coat sheen -->
     <path
-        android:fillColor="#FF3A281C"
-        android:pathData="M78.2,37a1.8,1.8 0 1,0 3.6,0a1.8,1.8 0 1,0 -3.6,0" />
-    <!-- Nasenspitze -->
+        android:fillColor="#FF3B3533"
+        android:pathData="M36,52 C43,50 51,50 58,52 C51,54 43,54 36,52 Z" />
+    <!-- Signature white chest patch -->
     <path
-        android:fillColor="#FF3A281C"
-        android:pathData="M88.8,40a2.2,2.2 0 1,0 4.4,0a2.2,2.2 0 1,0 -4.4,0" />
-    <!-- Salbeigruenes Halsband -->
+        android:fillColor="#FFF7F2EA"
+        android:pathData="M67,56 C70,56 73,58 72,62 C70,63 67,62 66,59 Z" />
+    <!-- Signature silvery-white chin frosting -->
     <path
-        android:fillColor="#FF6B8E6E"
-        android:pathData="M65,45 L75,49 L73,53 L63,49 Z" />
-    <!-- Kleines Herz ueber dem Ruecken -->
+        android:fillColor="#FFEBE4DA"
+        android:pathData="M81,46 C85,46 89,45 91,44 C90,47 86,48 81,48 Z" />
+    <!-- Signature red harness with white reflective trim -->
     <path
-        android:fillColor="#FFFFE2B8"
-        android:pathData="M48,37 C48,34 44,32 42,34 C40,36 42,39 48,43 C54,39 56,36 54,34 C52,32 48,34 48,37 Z" />
+        android:fillColor="#FFD12C35"
+        android:pathData="M56,48 L67,51 L65,64 L54,64 Z" />
+    <path
+        android:fillColor="#FFD12C35"
+        android:pathData="M63,48 L75,52 L73,57 L61,53 Z" />
+    <path
+        android:strokeColor="#FFF7F2EA"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:pathData="M58,50 L65,52.5 M63,50.5 L72,53.8" />
+    <!-- Little red harness handle loop on top -->
+    <path
+        android:strokeColor="#FFD12C35"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:pathData="M55,49 C55,43 63,43 63,49" />
+    <!-- Soft floppy black ear -->
+    <path
+        android:fillColor="#FF171414"
+        android:pathData="M71,35 C67,36 64,43 65,50 C66,54 71,55 74,52 C76,48 76,39 74,36 C73,35 72,35 71,35 Z" />
+    <path
+        android:strokeColor="#FF3B3533"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:pathData="M70,39 C68,42 68,47 69,50" />
+    <!-- Warm amber-brown eye + catchlight -->
+    <path
+        android:fillColor="#FFA86228"
+        android:pathData="M77.5,37a2.4,2.4 0 1,0 4.8,0a2.4,2.4 0 1,0 -4.8,0" />
+    <path
+        android:fillColor="#FF1B1410"
+        android:pathData="M78.7,37a1.2,1.2 0 1,0 2.4,0a1.2,1.2 0 1,0 -2.4,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M79.7,36.1a0.65,0.65 0 1,0 1.3,0a0.65,0.65 0 1,0 -1.3,0" />
+    <!-- Glossy black nose -->
+    <path
+        android:fillColor="#FF121010"
+        android:pathData="M88.5,40.5a2.4,2.2 0 1,0 4.8,0a2.4,2.2 0 1,0 -4.8,0" />
 </vector>
